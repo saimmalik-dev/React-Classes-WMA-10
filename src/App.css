@@ -183,3 +183,9 @@
     border-right-color: var(--border);
   }
 } */
+
+
+a.active {
+  color: red;
+  border: 1px solid red
+}

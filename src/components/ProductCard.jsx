@@ -1,15 +1,16 @@
 import React from 'react'
 import Button from './Button';
+import { useNavigate } from 'react-router';
 
 // function ProductCard(props) { //directly getting props object
 function ProductCard({ product }) { // product -> prop
 
-
+    const navigate = useNavigate()
     console.log("product", product);
     const addToCart = () => {
         console.log("product");
-
     }
+
     return (
         <div>
             <div>
@@ -25,7 +26,7 @@ function ProductCard({ product }) { // product -> prop
             </div>
             <div>
                 <Button onClick={addToCart} btnText="Add to Cart" />
-                {/* <button onClick={() => addToCart(product)}>Add to Cart</button> */}
+                <button onClick={() => navigate(`/products/${product.id}`)}>Goto Detail</button>
             </div>
 
         </div>
