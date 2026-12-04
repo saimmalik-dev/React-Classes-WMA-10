@@ -1,11 +1,18 @@
 import React, { useEffect, useState } from 'react'
-import { useParams } from 'react-router';
+import { useParams, useLocation } from 'react-router';
 import { products } from '../data';
 
 function ProductDetailPage() {
-  const params = useParams()
+  const params = useParams() // fetch the dynamic params (id) from the url
   console.log("Params", params);
-  const productId = params['product-id']
+  const productId = params['id']
+  console.log("productId", productId);
+
+
+  let location = useLocation();
+  console.log("location", location);
+
+
   const [product, setProduct] = useState(null)
   const fetchDetails = () => {
     const filteredProduct = products.find((item) => item.id == productId)
@@ -16,6 +23,7 @@ function ProductDetailPage() {
   useEffect(() => {
     fetchDetails()
   }, [])
+
   return (
     <div>ProductDetailPage
       {product && <div>
